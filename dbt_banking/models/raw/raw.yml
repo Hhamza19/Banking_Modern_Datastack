@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: raw_accounts
+    description: Typed account CDC events with ordering and delete metadata.
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+      - name: operation
+        description: Debezium operation code; d indicates a delete event.
+      - name: is_deleted
+        description: True when this event deletes the account.
+      - name: source_commit_lsn
+        description: SQL Server transaction commit LSN used to order source changes.
+      - name: balance
+        description: Account balance cast to BigQuery NUMERIC.
+
+  - name: raw_customers
+    description: Typed customer CDC events with ordering and delete metadata.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+      - name: operation
+        description: Debezium operation code; d indicates a delete event.
+      - name: is_deleted
+        description: True when this event deletes the customer.
+      - name: source_commit_lsn
+        description: SQL Server transaction commit LSN used to order source changes.
+
+  - name: raw_transactions
+    description: Typed transaction CDC events with ordering and delete metadata.
+    columns:
+      - name: transaction_id
+        tests:
+          - not_null
+      - name: operation
+        description: Debezium operation code; d indicates a delete event.
+      - name: is_deleted
+        description: True when this event deletes the transaction.
+      - name: source_commit_lsn
+        description: SQL Server transaction commit LSN used to order source changes.
+      - name: amount
+        description: Transaction amount cast to BigQuery NUMERIC.

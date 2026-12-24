@@ -1,0 +1,14 @@
+# Data generator (SQL Server source)
+pyyaml
+pyodbc
+faker
+
+# Debezium CDC API
+python-dotenv
+requests
+
+# Kafka consumer and S3/Parquet output
+kafka-python
+boto3
+pyarrow
+pandas

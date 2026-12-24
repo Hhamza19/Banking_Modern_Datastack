@@ -1,0 +1,31 @@
+.env
+secrets/
+
+# Ignore Docker configuration, DAGs, logs, and plugins
+/docker/
+
+# Keep only dbt model and snapshot source files
+/dbt_banking/*
+!/dbt_banking/dbt_project.yml
+!/dbt_banking/packages.yml
+!/dbt_banking/package-lock.yml
+!/dbt_banking/models/
+!/dbt_banking/models/**
+!/dbt_banking/snapshots/
+!/dbt_banking/snapshots/**
+
+# Local and generated caches
+/logs/
+.cache/
+.github/cache/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Exported cloud access keys
+/bnk_project_user_accessKeys.csv
+/bnk_project_user_accessKeys.xlsx

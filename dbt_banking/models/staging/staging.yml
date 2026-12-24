@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    description: Latest non-deleted account records, with only banking table columns.
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_customers
+    description: Latest non-deleted customer records, with only banking table columns.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_transactions
+    description: Latest non-deleted transaction records, with only banking table columns.
+    columns:
+      - name: transaction_id
+        tests:
+          - not_null
+          - unique

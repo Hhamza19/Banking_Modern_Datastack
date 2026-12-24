@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: banking_raw
+    description: Raw Debezium CDC event tables loaded from S3 into BigQuery.
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: accounts
+      - name: customers
+      - name: transactions
