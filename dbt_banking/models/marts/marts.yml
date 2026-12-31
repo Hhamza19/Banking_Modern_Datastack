@@ -8,6 +8,12 @@ models:
         tests:
           - not_null
           - unique
+      - name: customer_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
 
   - name: dim_customers
     description: Current customer dimension.
